@@ -1,0 +1,221 @@
+---
+const currentYear = new Date().getFullYear();
+
+const footerLinks = [
+  {
+    title: 'Solusi B2B',
+    links: [
+      { label: 'Supplier Croissant', href: '/products/supplier-croissant' },
+      { label: 'Supplier Donat Artisan', href: '/products/supplier-donat' },
+      { label: 'Supplier Salt Bread', href: '/products/supplier-salt-bread' },
+      { label: 'Katalog Produk Lengkap', href: '/#produk' },
+    ],
+  },
+  {
+    title: 'Perusahaan',
+    links: [
+      { label: 'Tentang Below Zero', href: '/#tentang' },
+      { label: 'Sertifikasi Mutu', href: '/#sertifikasi' },
+      { label: 'Fasilitas Produksi', href: '#' },
+      { label: 'Karir', href: '#' },
+    ],
+  },
+  {
+    title: 'Dukungan',
+    links: [
+      { label: 'Tanya Jawab (FAQ)', href: '/#faq' },
+      { label: 'Konsultasi Pengiriman', href: '/contact' },
+      { label: 'Syarat & Ketentuan', href: '#' },
+      { label: 'Kebijakan Privasi', href: '#' },
+    ],
+  },
+];
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand-section">
+        <a href="/" class="brand" aria-label="Beranda Below Zero">
+          <span class="brand-text">Below<span class="brand-accent">Zero</span></span>
+        </a>
+        <p class="footer-desc">
+          Pemasok produk bakery fresh dan frozen premium untuk bisnis kuliner di seluruh Indonesia sejak 1998. Bagian dari PT. Kencana Anakmas Lestari.
+        </p>
+        
+        <div class="footer-contact">
+          <a href="mailto:belowzerowholesaler@gmail.com" class="contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            belowzerowholesaler@gmail.com
+          </a>
+          <a href="tel:+6282119891313" class="contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            0821 1989 1313
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-links-section">
+        {footerLinks.map((column) => (
+          <div class="footer-col">
+            <h4 class="footer-col-title">{column.title}</h4>
+            <ul class="footer-links-list">
+              {column.links.map((link) => (
+                <li>
+                  <a href={link.href} class="footer-link">{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copyright">
+        &copy; {currentYear} PT. Kencana Anakmas Lestari (Below Zero). All rights reserved.
+      </div>
+      <div class="footer-credits">
+        Didesain & Dikembangkan oleh 
+        <a href="https://plunger.dev" target="_blank" rel="noopener noreferrer" class="credit-link">
+          Plunger
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background-color: var(--color-neutral-950);
+    color: var(--color-neutral-300);
+    padding-top: 80px;
+    padding-bottom: 32px;
+    border-top: 1px solid var(--color-neutral-800);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    margin-bottom: 64px;
+  }
+
+  .brand {
+    display: inline-block;
+    margin-bottom: 24px;
+  }
+
+  .brand-text {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-accent {
+    color: var(--color-gold-400);
+  }
+
+  .footer-desc {
+    font-size: var(--text-sm);
+    line-height: 1.8;
+    color: var(--color-neutral-400);
+    margin-bottom: 32px;
+    max-width: 320px;
+  }
+
+  .footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: var(--text-sm);
+    color: var(--color-neutral-300);
+    transition: color 0.2s;
+  }
+
+  .contact-item:hover {
+    color: var(--color-gold-400);
+  }
+
+  .footer-links-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .footer-col-title {
+    color: white;
+    font-size: var(--text-base);
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  .footer-links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .footer-link {
+    font-size: var(--text-sm);
+    color: var(--color-neutral-400);
+    transition: color 0.2s;
+  }
+
+  .footer-link:hover {
+    color: white;
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 32px;
+    border-top: 1px solid var(--color-neutral-800);
+    font-size: 13px;
+    color: var(--color-neutral-500);
+  }
+
+  .credit-link {
+    color: var(--color-neutral-300);
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .credit-link:hover {
+    color: var(--color-gold-400);
+  }
+
+  @media (max-width: 1024px) {
+    .footer-top {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .footer-links-section {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      gap: 16px;
+      text-align: center;
+    }
+  }
+</style>

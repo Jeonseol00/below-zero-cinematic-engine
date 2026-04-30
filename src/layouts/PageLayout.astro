@@ -1,0 +1,23 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Navbar from '../components/astro/Navbar.astro';
+import Footer from '../components/astro/Footer.astro';
+import FloatingCTA from '../components/react/FloatingCTA';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+}
+
+const { title, description, ogImage } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} ogImage={ogImage}>
+  <Navbar />
+  <main id="main-content">
+    <slot />
+  </main>
+  <Footer />
+  <FloatingCTA client:idle />
+</BaseLayout>

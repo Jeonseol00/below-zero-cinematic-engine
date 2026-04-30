@@ -1,0 +1,165 @@
+---
+interface Props {
+  name: string;
+  slug: string;
+  shortDesc: string;
+  imageUrl: string;
+  variants: string[];
+}
+
+const { name, slug, shortDesc, imageUrl, variants } = Astro.props;
+---
+
+<article class="product-card card">
+  <a href={`/products/${slug}`} class="product-link-wrapper" aria-label={`Lihat detail produk ${name}`}>
+    <div class="image-wrapper">
+      <img
+        src={imageUrl}
+        alt={`${name} — Below Zero`}
+        width="400"
+        height="300"
+        loading="lazy"
+        decoding="async"
+        class="product-image"
+      />
+      <div class="image-overlay">
+        <span class="view-details">Lihat Detail</span>
+      </div>
+    </div>
+    
+    <div class="content-wrapper">
+      <h3 class="product-title">{name}</h3>
+      <p class="product-desc">{shortDesc}</p>
+      
+      {variants.length > 0 && (
+        <div class="variants-wrapper">
+          <span class="variants-label">Varian:</span>
+          <div class="variants-list">
+            {variants.slice(0, 3).map((v) => (
+              <span class="badge">{v}</span>
+            ))}
+            {variants.length > 3 && (
+              <span class="badge badge-more">+{variants.length - 3}</span>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  </a>
+</article>
+
+<style>
+  .product-card {
+    overflow: hidden;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface-elevated);
+  }
+
+  .product-link-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .image-wrapper {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: var(--color-neutral-100);
+  }
+
+  .product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15, 42, 74, 0.8), transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    align-items: flex-end;
+    padding: 24px;
+  }
+
+  .view-details {
+    color: white;
+    font-weight: 600;
+    font-size: var(--text-sm);
+    transform: translateY(10px);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .product-card:hover .product-image {
+    transform: scale(1.08);
+  }
+
+  .product-card:hover .image-overlay {
+    opacity: 1;
+  }
+
+  .product-card:hover .view-details {
+    transform: translateY(0);
+  }
+
+  .content-wrapper {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .product-title {
+    font-size: var(--text-xl);
+    color: var(--color-primary);
+    margin-bottom: 8px;
+    transition: color 0.2s;
+  }
+
+  .product-card:hover .product-title {
+    color: var(--color-gold-600);
+  }
+
+  .product-desc {
+    color: var(--color-neutral-600);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    margin-bottom: 24px;
+    flex-grow: 1;
+  }
+
+  .variants-wrapper {
+    border-top: 1px solid var(--color-neutral-100);
+    padding-top: 16px;
+    margin-top: auto;
+  }
+
+  .variants-label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-neutral-400);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .variants-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .badge-more {
+    background: var(--color-neutral-100);
+    color: var(--color-neutral-600);
+  }
+</style>

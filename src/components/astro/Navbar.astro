@@ -1,0 +1,334 @@
+---
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Produk', href: '/#produk' },
+  { label: 'Tentang', href: '/#tentang' },
+  { label: 'Sertifikasi', href: '/#sertifikasi' },
+  { label: 'Kontak', href: '/contact' },
+];
+---
+
+<header class="navbar" id="navbar">
+  <div class="container navbar-container">
+    <a href="/" class="brand" aria-label="Beranda Below Zero">
+      <span class="brand-text">Below<span class="brand-accent">Zero</span></span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Navigasi Utama">
+      <ul class="nav-list" role="list">
+        {navLinks.map((link) => (
+          <li>
+            <a 
+              href={link.href} 
+              class:list={['nav-link', { 'active': currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href)) }]}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="/contact" class="btn btn-primary">Minta Penawaran</a>
+      
+      <button 
+        class="mobile-menu-btn" 
+        id="mobile-menu-toggle"
+        aria-expanded="false" 
+        aria-label="Buka menu navigasi"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop"></div>
+    <div class="mobile-drawer-content">
+      <div class="mobile-drawer-header">
+        <span class="brand-text">Below<span class="brand-accent">Zero</span></span>
+        <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Tutup menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <nav aria-label="Navigasi Mobile">
+        <ul class="mobile-nav-list" role="list">
+          {navLinks.map((link) => (
+            <li>
+              <a href={link.href} class="mobile-nav-link">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <a href="/contact" class="btn btn-primary" style="width: 100%;">Minta Penawaran</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(15, 42, 74, 0.85); /* var(--color-primary) */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: background 0.3s ease, border-color 0.3s ease, padding 0.3s ease;
+    padding: 16px 0;
+  }
+
+  .navbar.scrolled {
+    background: rgba(15, 42, 74, 0.95);
+    padding: 12px 0;
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+  }
+
+  .navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+  }
+
+  .brand-text {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-accent {
+    color: var(--color-gold-400);
+  }
+
+  .nav-desktop {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .nav-desktop {
+      display: block;
+    }
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .nav-link {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-neutral-300);
+    transition: color 0.2s ease;
+    position: relative;
+    padding: 8px 0;
+  }
+
+  .nav-link:hover, .nav-link.active {
+    color: white;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-gold-400);
+    transition: width 0.3s ease;
+    border-radius: 2px;
+  }
+
+  .nav-link:hover::after, .nav-link.active::after {
+    width: 100%;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .nav-actions .btn {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .nav-actions .btn {
+      display: inline-flex;
+    }
+  }
+
+  .mobile-menu-btn {
+    display: block;
+    color: white;
+    padding: 8px;
+    margin-right: -8px;
+  }
+
+  @media (min-width: 1024px) {
+    .mobile-menu-btn {
+      display: none;
+    }
+  }
+
+  /* Mobile Drawer */
+  .mobile-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    pointer-events: none;
+  }
+
+  .mobile-drawer[aria-hidden="false"] {
+    pointer-events: auto;
+  }
+
+  .mobile-drawer-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(9, 9, 11, 0.6);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .mobile-drawer[aria-hidden="false"] .mobile-drawer-backdrop {
+    opacity: 1;
+  }
+
+  .mobile-drawer-content {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 320px;
+    background: var(--color-surface-elevated);
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -8px 0 32px rgba(0,0,0,0.1);
+  }
+
+  .mobile-drawer[aria-hidden="false"] .mobile-drawer-content {
+    transform: translateX(0);
+  }
+
+  .mobile-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px;
+    border-bottom: 1px solid var(--color-neutral-200);
+  }
+  
+  .mobile-drawer-header .brand-text {
+    color: var(--color-primary);
+  }
+  
+  .mobile-drawer-header .brand-accent {
+    color: var(--color-gold-600);
+  }
+
+  .mobile-menu-close {
+    color: var(--color-neutral-500);
+    padding: 8px;
+    margin-right: -8px;
+    transition: color 0.2s;
+  }
+
+  .mobile-menu-close:hover {
+    color: var(--color-primary);
+  }
+
+  .mobile-nav-list {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .mobile-nav-link {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--color-neutral-800);
+    padding: 8px 0;
+  }
+
+  .mobile-drawer-footer {
+    margin-top: auto;
+    padding: 24px;
+    border-top: 1px solid var(--color-neutral-200);
+  }
+</style>
+
+<script>
+  // Handle scroll state
+  const navbar = document.getElementById('navbar');
+  if (navbar) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    }, { passive: true });
+  }
+
+  // Handle mobile menu
+  const drawer = document.getElementById('mobile-drawer');
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const closeBtn = document.getElementById('mobile-menu-close');
+  const backdrop = document.getElementById('mobile-drawer-backdrop');
+
+  function openMenu() {
+    drawer?.setAttribute('aria-hidden', 'false');
+    toggleBtn?.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMenu() {
+    drawer?.setAttribute('aria-hidden', 'true');
+    toggleBtn?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  toggleBtn?.addEventListener('click', openMenu);
+  closeBtn?.addEventListener('click', closeMenu);
+  backdrop?.addEventListener('click', closeMenu);
+
+  // Close on link click
+  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+</script>

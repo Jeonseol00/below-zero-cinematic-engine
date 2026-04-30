@@ -1,0 +1,120 @@
+---
+/**
+ * CertBadges — Certification trust signals
+ * Prominent display of Halal MUI, HACCP, GMP, SGS badges.
+ * Critical for B2B buyer trust — should be above the fold or immediately below.
+ */
+
+const certifications = [
+  { name: 'Halal MUI', icon: '🕌', desc: 'Halal MUI Certification' },
+  { name: 'HACCP', icon: '🔬', desc: 'Hazard Analysis & Critical Control Points' },
+  { name: 'GMP', icon: '🏭', desc: 'Good Manufacturing Practice' },
+  { name: 'SQMS by SGS', icon: '✅', desc: 'Supplier Quality Management System' },
+  { name: 'SJH', icon: '📋', desc: 'Sistem Jaminan Halal' },
+];
+---
+
+<section class="certs section" id="sertifikasi" aria-labelledby="cert-heading">
+  <div class="container">
+    <div class="certs__inner">
+      <div class="certs__text">
+        <p class="overline">Standar Kualitas</p>
+        <h2 id="cert-heading" class="certs__title">Operasional Halal &amp; Tersertifikasi</h2>
+        <p class="certs__desc">
+          Kami menerapkan standar produksi ketat untuk memastikan konsistensi kualitas
+          dan keamanan pangan di setiap batch produksi.
+        </p>
+      </div>
+      <div class="certs__grid">
+        {certifications.map((cert) => (
+          <div class="certs__badge" title={cert.desc}>
+            <span class="certs__badge-icon" aria-hidden="true">{cert.icon}</span>
+            <span class="certs__badge-name">{cert.name}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .certs {
+    background: linear-gradient(135deg, var(--color-primary-800), var(--color-primary-900));
+    color: var(--color-text-on-dark);
+    border-radius: var(--radius-2xl);
+    margin-inline: var(--container-padding);
+    max-width: calc(var(--container-max) + var(--container-padding) * 2);
+    margin-inline: auto;
+  }
+
+  @media (min-width: 769px) {
+    .certs {
+      margin-inline: auto;
+      border-radius: var(--radius-2xl);
+      max-width: var(--container-max);
+    }
+  }
+
+  .certs__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
+    align-items: center;
+  }
+
+  .certs__title {
+    color: var(--color-neutral-50);
+    margin-bottom: var(--space-4);
+  }
+
+  .certs__desc {
+    color: var(--color-neutral-300);
+    line-height: var(--leading-relaxed);
+  }
+
+  .certs__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+  }
+
+  .certs__badge {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    transition:
+      background var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .certs__badge:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .certs__badge-icon {
+    font-size: var(--text-2xl);
+  }
+
+  .certs__badge-name {
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-neutral-100);
+  }
+
+  @media (max-width: 768px) {
+    .certs__inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+
+    .certs__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

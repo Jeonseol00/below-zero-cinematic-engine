@@ -1,0 +1,26 @@
+---
+import { createBelowZeroWhatsAppLink } from '../../infrastructure/whatsapp/waLink';
+const waLink = createBelowZeroWhatsAppLink();
+---
+
+<section class="cta-banner section" aria-label="Hubungi kami">
+  <div class="container">
+    <div class="cta-banner__inner">
+      <div class="cta-banner__text">
+        <h2 class="cta-banner__title">Siap Mendukung Bisnis Anda</h2>
+        <p class="cta-banner__subtitle">Diskusikan kebutuhan supply bakery Anda dengan tim kami.</p>
+      </div>
+      <div class="cta-banner__actions">
+        <a href={waLink} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">WhatsApp Kami</a>
+        <a href="/contact" class="btn btn-secondary btn-lg">Isi Form Inquiry</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-banner__inner { text-align:center; max-width:640px; margin-inline:auto; display:flex; flex-direction:column; align-items:center; gap:var(--space-8); }
+  .cta-banner__title { color:var(--color-primary-900); }
+  .cta-banner__subtitle { font-size:var(--text-lg); color:var(--color-text-secondary); line-height:var(--leading-relaxed); }
+  .cta-banner__actions { display:flex; gap:var(--space-4); flex-wrap:wrap; justify-content:center; }
+</style>

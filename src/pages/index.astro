@@ -1,0 +1,397 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import CinematicHero from '../components/react/CinematicHero';
+import StoryTelling from '../components/react/StoryTelling';
+import ParallaxGallery from '../components/react/ParallaxGallery';
+import CinematicInquiryForm from '../components/react/CinematicInquiryForm';
+
+const products = [
+  {
+    name: 'Artisan Croissant',
+    slug: 'supplier-croissant',
+    shortDesc: 'Croissant premium full butter. Flaky di luar, lembut di dalam. Format frozen ready-to-proof atau ready-to-bake.',
+    imageUrl: '/images/products/croissant-cinematic.png',
+    variants: ['Butter', 'Pain au Chocolat', 'Almond', 'Cheese', 'Matcha'],
+  },
+  {
+    name: 'Gourmet Donut',
+    slug: 'supplier-donat',
+    shortDesc: 'Donat bomboloni dan ring dengan tekstur sangat empuk. Tersedia pilihan glaze premium dan custom topping.',
+    imageUrl: '/images/products/donut-cinematic.png',
+    variants: ['Classic Sugar', 'Dark Choco', 'Pistachio', 'Matcha', 'Vanilla Custard'],
+  },
+  {
+    name: 'Korean Salt Bread',
+    slug: 'supplier-salt-bread',
+    shortDesc: 'Roti mentega khas Korea dengan taburan sea salt. Crispy di luar, lumer di dalam. Cocok untuk coffee shop.',
+    imageUrl: '/images/products/saltbread-cinematic.png',
+    variants: ['Original', 'Truffle', 'Garlic Butter', 'Cheese'],
+  },
+];
+
+const faqItems = [
+  {
+    q: 'Bagaimana konsep suplai Below Zero?',
+    a: 'Kami menyuplai dalam format frozen (beku). Outlet Anda hanya perlu melakukan thawing (pencairan) dan pemanasan singkat (ready-to-heat) sebelum disajikan ke pelanggan. Ini memastikan kualitas setara fresh-baked dengan waste minimal.',
+  },
+  {
+    q: 'Apakah bisa request varian atau bentuk custom?',
+    a: 'Sangat bisa. Untuk klien B2B dengan Minimum Order Quantity (MOQ) tertentu, R&D Chef kami dapat mengembangkan resep, ukuran, atau bentuk spesifik sesuai standar brand Anda.',
+  },
+  {
+    q: 'Berapa Minimum Order Quantity (MOQ)?',
+    a: 'MOQ bergantung pada area pengiriman dan jenis produk. Untuk area Jabodetabek, kami sangat fleksibel untuk mendukung coffee shop independen hingga jaringan restoran besar. Hubungi konsultan kami untuk detail harga tiering.',
+  },
+  {
+    q: 'Apakah produk Below Zero Halal?',
+    a: 'Ya, seluruh fasilitas produksi dan produk Below Zero telah bersertifikat Halal MUI, serta diproduksi dengan standar Sistem Jaminan Halal (SJH) yang ketat.',
+  },
+];
+---
+
+<PageLayout
+  title="Below Zero | The Art of B2B Bakery"
+  description="Manufaktur dan supplier bakery premium untuk restoran, coffee shop, dan retail di Indonesia."
+>
+  {/* Cinematic Hero Island */}
+  <CinematicHero client:load />
+
+  {/* Emotional Storytelling Section */}
+  <StoryTelling client:visible />
+
+  {/* About Section - Editorial Style */}
+  <section class="section about-editorial" id="tentang">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content">
+          <span class="overline"><span class="gold-dot"></span> The Legacy</span>
+          <h2 class="editorial-title">Konsistensi Kualitas<br/>Skala Industri.</h2>
+          <div class="about-text">
+            <p>
+              Berdiri sejak 1998, Below Zero berevolusi menjadi manufaktur <em>baked goods</em> B2B terdepan. Kami menjembatani efisiensi operasional F&B dengan kualitas artisan yang tak tertandingi.
+            </p>
+          </div>
+          
+          <div class="feature-list mt-8">
+            <div class="feature-item">
+              <strong>Zero Waste Operational</strong>
+              <p>Konsep frozen ready-to-heat menekan food waste outlet hingga 0%.</p>
+            </div>
+            <div class="feature-item">
+              <strong>Sertifikasi Global</strong>
+              <p>Fasilitas tersertifikasi Halal MUI, HACCP, GMP, dan SQMS SGS.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Parallax Gallery Island */}
+  <div id="produk">
+    <ParallaxGallery products={products} client:visible />
+  </div>
+
+  {/* Certifications - Glassmorphism */}
+  <section class="section cert-section" id="sertifikasi">
+    <div class="container">
+      <div class="cert-box">
+        <div class="cert-bg-glow"></div>
+        <div class="cert-content">
+          <span class="overline"><span class="gold-dot"></span> Quality Control</span>
+          <h2 class="text-white mb-6">Komitmen Mutu<br/>Tanpa Kompromi.</h2>
+          <p class="text-neutral-300">Seluruh alur produksi dari penerimaan bahan baku hingga pengiriman logistik dingin dikontrol ketat di bawah standar nasional dan internasional.</p>
+        </div>
+        <div class="cert-logos">
+          <div class="cert-item">
+            <span class="cert-icon">🕌</span>
+            <span>Halal MUI</span>
+          </div>
+          <div class="cert-item">
+            <span class="cert-icon">🔬</span>
+            <span>HACCP</span>
+          </div>
+          <div class="cert-item">
+            <span class="cert-icon">🏭</span>
+            <span>GMP</span>
+          </div>
+          <div class="cert-item">
+            <span class="cert-icon">📋</span>
+            <span>SGS SQMS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* FAQ - Minimalist */}
+  <section class="section faq-section" id="faq">
+    <div class="container">
+      <div class="faq-grid">
+        <div class="faq-header">
+          <span class="overline"><span class="gold-dot"></span> Partnership</span>
+          <h2 class="editorial-title mb-6">Informasi Kemitraan.</h2>
+          <p class="text-neutral-600 mb-8">Pelajari bagaimana Below Zero dapat diintegrasikan ke dalam operasional F&B Anda.</p>
+        </div>
+        
+        <div class="faq-list">
+          {faqItems.map((item, index) => (
+            <details class="faq-details" name="faq-accordion" open={index === 0}>
+              <summary class="faq-summary">
+                <span class="faq-question">{item.q}</span>
+                <span class="faq-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p>{item.a}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CinematicInquiryForm client:visible />
+</PageLayout>
+
+<style>
+  /* Utilities */
+  .mt-8 { margin-top: 32px; }
+  .mb-6 { margin-bottom: 24px; }
+  .mb-8 { margin-bottom: 32px; }
+  .text-white { color: white; }
+  .text-neutral-300 { color: var(--color-neutral-300); }
+  .text-neutral-600 { color: var(--color-neutral-600); }
+
+  .editorial-title {
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .gold-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--color-gold-400);
+    border-radius: 50%;
+  }
+
+  /* About */
+  .about-editorial {
+    padding: 120px 0;
+    background-color: var(--color-surface);
+  }
+  
+  .about-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .about-content .editorial-title {
+    margin: 24px 0 40px;
+  }
+
+  .about-text {
+    font-size: 1.25rem;
+    line-height: 1.8;
+    color: var(--color-neutral-600);
+  }
+
+  .feature-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    text-align: left;
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--color-neutral-200);
+  }
+
+  .feature-item strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    color: var(--color-primary);
+    margin-bottom: 8px;
+  }
+
+  /* Certifications */
+  .cert-section {
+    background-color: #050B14;
+    padding: 120px 0;
+  }
+
+  .cert-box {
+    position: relative;
+    padding: 80px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(20px);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .cert-bg-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(201, 149, 45, 0.1) 0%, transparent 60%);
+    z-index: -1;
+  }
+
+  .cert-logos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .cert-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 32px 24px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    color: white;
+    transition: background 0.3s ease;
+  }
+
+  .cert-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .cert-icon {
+    font-size: 32px;
+  }
+
+  /* FAQ */
+  .faq-section {
+    background-color: var(--color-surface);
+    padding: 120px 0;
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 80px;
+  }
+
+  .faq-details {
+    border-bottom: 1px solid var(--color-neutral-200);
+  }
+
+  .faq-summary {
+    padding: 32px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    list-style: none;
+  }
+  
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-question {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  .faq-icon {
+    color: var(--color-neutral-400);
+    transition: transform 0.3s ease;
+  }
+
+  .faq-details[open] .faq-icon {
+    transform: rotate(180deg);
+    color: var(--color-primary);
+  }
+
+  .faq-answer {
+    padding-bottom: 32px;
+    color: var(--color-neutral-600);
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 768px) {
+    .about-editorial {
+      padding: 64px 0;
+    }
+
+    .about-content .editorial-title {
+      margin: 16px 0 24px;
+    }
+
+    .about-text {
+      font-size: 1rem;
+    }
+
+    .feature-list {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .cert-section {
+      padding: 64px 0;
+    }
+
+    .cert-box {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: 32px 20px;
+    }
+
+    .cert-logos {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .cert-item {
+      padding: 20px 16px;
+      border-radius: 12px;
+    }
+
+    .faq-section {
+      padding: 64px 0;
+    }
+
+    .faq-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .faq-question {
+      font-size: 1rem;
+    }
+
+    .faq-summary {
+      padding: 24px 0;
+    }
+
+    .faq-answer {
+      font-size: 1rem;
+      padding-bottom: 24px;
+    }
+  }
+</style>

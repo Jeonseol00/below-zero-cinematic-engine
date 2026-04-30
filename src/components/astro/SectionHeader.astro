@@ -1,0 +1,55 @@
+---
+interface Props {
+  overline?: string;
+  title: string;
+  subtitle?: string;
+  align?: 'left' | 'center';
+  dark?: boolean;
+  id?: string;
+}
+
+const { overline, title, subtitle, align = 'center', dark = false, id } = Astro.props;
+---
+
+<div class:list={['section-header', `section-header--${align}`, { 'section-header--dark': dark }]} id={id}>
+  {overline && <p class="overline section-header__overline">{overline}</p>}
+  <h2 class="section-header__title">{title}</h2>
+  {subtitle && <p class="section-header__subtitle">{subtitle}</p>}
+</div>
+
+<style>
+  .section-header {
+    margin-bottom: var(--space-12);
+  }
+
+  .section-header--center {
+    text-align: center;
+  }
+
+  .section-header--center .section-header__subtitle {
+    margin-inline: auto;
+  }
+
+  .section-header__overline {
+    margin-bottom: var(--space-3);
+  }
+
+  .section-header__title {
+    margin-bottom: var(--space-4);
+  }
+
+  .section-header__subtitle {
+    font-size: var(--text-lg);
+    color: var(--color-text-secondary);
+    max-width: 600px;
+    line-height: var(--leading-relaxed);
+  }
+
+  .section-header--dark .section-header__title {
+    color: var(--color-neutral-50);
+  }
+
+  .section-header--dark .section-header__subtitle {
+    color: var(--color-neutral-400);
+  }
+</style>
